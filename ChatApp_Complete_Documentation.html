@@ -1,0 +1,2253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChatApp - Complete Technical Documentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            line-height: 1.75;
+            color: #1a202c;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            letter-spacing: 0.3px;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 70px 50px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 3.8em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        .header p {
+            font-size: 1.15em;
+            opacity: 0.98;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+        }
+        
+        .content {
+            padding: 60px 50px;
+            background: #fafbfc;
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2.4em;
+            margin-top: 55px;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 18px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        
+        h3 {
+            color: #5a4d8a;
+            font-size: 1.65em;
+            margin-top: 35px;
+            margin-bottom: 18px;
+            font-weight: 650;
+            letter-spacing: -0.2px;
+        }
+        
+        h4 {
+            color: #2d3748;
+            font-size: 1.25em;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 0px;
+        }
+        
+        p {
+            margin-bottom: 18px;
+            text-align: left;
+            font-size: 1.05em;
+            color: #2d3748;
+            line-height: 1.85;
+            letter-spacing: 0.2px;
+        }
+        
+        code {
+            background: #edf2f7;
+            padding: 3px 10px;
+            border-radius: 5px;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            color: #c53030;
+            font-size: 0.92em;
+            font-weight: 500;
+        }
+        
+        pre {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 25px 0;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.88em;
+            line-height: 1.65;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .feature-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.08) 0%, rgba(118, 75, 162, 0.08) 100%);
+            padding: 25px 30px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+        }
+        
+        .feature-box ul {
+            margin-left: 30px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 12px;
+            font-size: 1.02em;
+            color: #2d3748;
+            line-height: 1.7;
+            letter-spacing: 0.2px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 18px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 1.02em;
+            letter-spacing: 0.3px;
+        }
+        
+        td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.01em;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+        
+        tr:nth-child(even) {
+            background: #f7fafc;
+        }
+        
+        tr:hover {
+            background: #edf2f7;
+            transition: background 0.2s ease;
+        }
+        
+        .page-break {
+            page-break-after: always;
+            margin: 60px 0;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+        
+        .card h4 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 1.2em;
+        }
+        
+        .card p {
+            color: #4a5568;
+            font-size: 1em;
+            margin-bottom: 0;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.88em;
+            margin: 6px 6px 6px 0;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 4px rgba(102, 126, 234, 0.3);
+        }
+        
+        .badge.backend {
+            background: #e74c3c;
+            box-shadow: 0 2px 4px rgba(231, 76, 60, 0.3);
+        }
+        
+        .badge.frontend {
+            background: #27ae60;
+            box-shadow: 0 2px 4px rgba(39, 174, 96, 0.3);
+        }
+        
+        .badge.database {
+            background: #f39c12;
+            box-shadow: 0 2px 4px rgba(243, 156, 18, 0.3);
+        }
+        
+        .toc {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            padding: 35px 40px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .toc h3 {
+            margin-top: 0;
+            color: #667eea;
+            font-size: 1.5em;
+        }
+        
+        .toc ol {
+            margin: 20px 0;
+        }
+        
+        .toc li {
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: #2d3748;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+            color: white;
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+        }
+        
+        .footer h3 {
+            color: white;
+            margin-top: 0;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .footer p {
+            color: #cbd5e0;
+            margin-bottom: 12px;
+            font-size: 1em;
+        }
+        
+        .flow-diagram {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            border: 2px dashed #667eea;
+            box-shadow: 0 2px 8px rgba(102, 126, 234, 0.1);
+            color: #2d3748;
+            font-size: 0.92em;
+            line-height: 1.7;
+        }
+        
+        .highlight {
+            background: #fffbeb;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #fbbf24;
+            box-shadow: 0 2px 8px rgba(251, 191, 36, 0.1);
+        }
+        
+        .highlight strong {
+            color: #92400e;
+            font-weight: 700;
+        }
+        
+        .highlight pre {
+            background: #fef3c7;
+            color: #78350f;
+            border-left: none;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+                border-radius: 0;
+            }
+            .page-break {
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>💬 ChatApp</h1>
+            <p>Enterprise-Grade Real-Time Messaging Platform</p>
+            <p style="margin-top: 12px; font-size: 0.98em; font-weight: 300;">Complete Technical Architecture & Implementation Guide</p>
+            <p style="margin-top: 20px; font-size: 0.92em; font-weight: 300; letter-spacing: 0.5px;">Modern MERN Stack • Production Deployment • Real-Time WebSocket Communication</p>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+            <!-- TABLE OF CONTENTS -->
+            <div class="toc">
+                <h3>📑 Table of Contents</h3>
+                <ol>
+                    <li><strong>Project Overview & Architecture</strong> - Core features and system design principles</li>
+                    <li><strong>Technology Stack</strong> - Complete breakdown of tools and dependencies</li>
+                    <li><strong>Database Architecture</strong> - Schema design and data relationships</li>
+                    <li><strong>Backend Implementation</strong> - API routes, controllers, and business logic</li>
+                    <li><strong>System Architecture & Data Flow</strong> - Complete end-to-end message flow</li>
+                    <li><strong>Frontend Architecture</strong> - React components and state management</li>
+                    <li><strong>Real-Time Communication</strong> - Socket.IO implementation details</li>
+                    <li><strong>Recent View Feature</strong> - Conversation sorting mechanism</li>
+                    <li><strong>Deployment & DevOps</strong> - Production deployment pipeline</li>
+                </ol>
+            </div>
+
+            <div class="page-break"></div>
+
+            <!-- 1. PROJECT OVERVIEW -->
+            <h2>1. Project Overview & Architecture</h2>
+
+            <h3>Project Overview</h3>
+            <p>ChatApp is a production-ready, full-stack messaging platform built with the MERN stack. It demonstrates industry-standard practices for real-time communication, authentication, state management, and cloud deployment. The application supports instant message delivery, offline resilience, online status tracking, and media sharing with automatic optimization.</p>
+
+            <h3>Core Features & Capabilities</h3>
+            <div class="feature-box">
+                <ul>
+                    <li><strong>Secure Authentication:</strong> JWT-based authentication with bcrypt password hashing and HttpOnly cookies for enhanced security</li>
+                    <li><strong>Real-Time Messaging:</strong> WebSocket-powered instant message delivery with Socket.IO for bidirectional communication</li>
+                    <li><strong>Online Status Tracking:</strong> Real-time presence indicators showing which users are active in the system</li>
+                    <li><strong>Media Sharing:</strong> Seamless image upload and sharing via Cloudinary CDN with automatic optimization</li>
+                    <li><strong>User Profiles:</strong> Customizable profile pictures, user information, and profile management</li>
+                    <li><strong>Smart Conversation Sorting:</strong> WhatsApp-style automatic sorting of chats by latest message timestamp</li>
+                    <li><strong>Theme Customization:</strong> Multiple color themes with persistent browser storage</li>
+                    <li><strong>Responsive Design:</strong> Mobile-first interface using TailwindCSS and DaisyUI components</li>
+                </ul>
+            </div>
+
+            <div class="page-break"></div>
+
+            <!-- 2. TECHNOLOGY STACK -->
+            <h2>2. Technology Stack</h2>
+
+            <h3>Backend Technologies</h3>
+            <p>
+                <span class="badge backend">Node.js</span>
+                <span class="badge backend">Express.js</span>
+                <span class="badge backend">Socket.IO</span>
+                <span class="badge backend">MongoDB</span>
+                <span class="badge backend">Mongoose</span>
+                <span class="badge backend">JWT</span>
+                <span class="badge backend">Bcrypt</span>
+                <span class="badge backend">Cloudinary</span>
+            </p>
+
+            <h3>Frontend Technologies</h3>
+            <p>
+                <span class="badge frontend">React</span>
+                <span class="badge frontend">Zustand</span>
+                <span class="badge frontend">React Router</span>
+                <span class="badge frontend">Socket.IO Client</span>
+                <span class="badge frontend">Axios</span>
+                <span class="badge frontend">TailwindCSS</span>
+                <span class="badge frontend">DaisyUI</span>
+                <span class="badge frontend">React Hot Toast</span>
+            </p>
+
+            <h3>Infrastructure</h3>
+            <p>
+                <span class="badge database">MongoDB Atlas</span>
+                <span class="badge database">Cloudinary</span>
+                <span class="badge database">Render.com</span>
+                <span class="badge database">GitHub</span>
+            </p>
+
+            <h3>Key Dependencies & Their Roles</h3>
+            <table>
+                <tr>
+                    <th>Package</th>
+                    <th>Version</th>
+                    <th>Purpose</th>
+                    <th>Type</th>
+                </tr>
+                <tr>
+                    <td>socket.io</td>
+                    <td>Latest</td>
+                    <td>Real-time bidirectional communication</td>
+                    <td>Backend</td>
+                </tr>
+                <tr>
+                    <td>express</td>
+                    <td>Latest</td>
+                    <td>Web server framework</td>
+                    <td>Backend</td>
+                </tr>
+                <tr>
+                    <td>mongoose</td>
+                    <td>Latest</td>
+                    <td>MongoDB ODM & schema validation</td>
+                    <td>Backend</td>
+                </tr>
+                <tr>
+                    <td>jsonwebtoken</td>
+                    <td>Latest</td>
+                    <td>JWT token generation & verification</td>
+                    <td>Backend</td>
+                </tr>
+                <tr>
+                    <td>bcryptjs</td>
+                    <td>Latest</td>
+                    <td>Password hashing & comparison</td>
+                    <td>Backend</td>
+                </tr>
+                <tr>
+                    <td>cloudinary</td>
+                    <td>Latest</td>
+                    <td>Image upload & storage service</td>
+                    <td>Backend</td>
+                </tr>
+                <tr>
+                    <td>react</td>
+                    <td>Latest</td>
+                    <td>UI framework</td>
+                    <td>Frontend</td>
+                </tr>
+                <tr>
+                    <td>zustand</td>
+                    <td>Latest</td>
+                    <td>Lightweight state management</td>
+                    <td>Frontend</td>
+                </tr>
+                <tr>
+                    <td>react-router-dom</td>
+                    <td>Latest</td>
+                    <td>Client-side routing</td>
+                    <td>Frontend</td>
+                </tr>
+                <tr>
+                    <td>socket.io-client</td>
+                    <td>Latest</td>
+                    <td>Socket.IO client library</td>
+                    <td>Frontend</td>
+                </tr>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- 3. DATABASE ARCHITECTURE -->
+            <h2>3. Database Architecture</h2>
+
+            <h3>User Schema</h3>
+            <pre><code>const userSchema = {
+  email: {
+    type: String,
+    required: true,
+    unique: true
+  },
+  fullname: {
+    type: String,
+    required: true
+  },
+  password: {
+    type: String,
+    required: true,
+    encrypted with bcrypt
+  },
+  profilePic: {
+    type: String,
+    default: '',
+    URL to Cloudinary image
+  },
+  lastMessageTime: {
+    type: Date,
+    default: new Date(0),
+    used for sorting recent conversations
+  },
+  timestamps: true
+}</code></pre>
+
+            <h3>Message Schema</h3>
+            <pre><code>const messageSchema = {
+  senderId: {
+    type: ObjectId,
+    ref: 'User',
+    required: true
+  },
+  receiverId: {
+    type: ObjectId,
+    ref: 'User',
+    required: true
+  },
+  text: {
+    type: String,
+    optional
+  },
+  image: {
+    type: String,
+    Cloudinary URL,
+    optional
+  },
+  timestamps: true
+}</code></pre>
+
+            <h3>Data Flow</h3>
+            <ul>
+                <li><strong>User Registration:</strong> Email → Bcrypt hash → Store in DB</li>
+                <li><strong>Login:</strong> Email + Password → Compare with hash → Generate JWT</li>
+                <li><strong>Message Send:</strong> Text/Image → Cloudinary (if image) → Save to DB → Socket.IO emit</li>
+                <li><strong>Recent View:</strong> Message created → Update receiver's lastMessageTime → Frontend sorts</li>
+            </ul>
+
+            <div class="page-break"></div>
+
+            <!-- 4. BACKEND IMPLEMENTATION -->
+            <h2>4. Backend Implementation</h2>
+
+            <h3>4.1 Socket.IO Setup (Real-Time Engine)</h3>
+            <p><strong>File:</strong> <code>backend/src/lib/socket.js</code></p>
+            
+            <p>Initializes HTTP server with Socket.IO for WebSocket communication.</p>
+
+            <h4>Key Functions:</h4>
+            <table>
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                    <th>Returns</th>
+                </tr>
+                <tr>
+                    <td>getReciverScoketId(userId)</td>
+                    <td>Get socket ID of online user</td>
+                    <td>String (socket ID) or undefined</td>
+                </tr>
+            </table>
+
+            <h4>Socket Events Handled:</h4>
+            <table>
+                <tr>
+                    <th>Event</th>
+                    <th>Trigger</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>connection</td>
+                    <td>User opens app</td>
+                    <td>Store socket ID + user ID in map</td>
+                </tr>
+                <tr>
+                    <td>get-online-users</td>
+                    <td>User connects/disconnects</td>
+                    <td>Broadcast list of all online users</td>
+                </tr>
+                <tr>
+                    <td>newMessage</td>
+                    <td>Message sent</td>
+                    <td>Emit to receiver's socket in real-time</td>
+                </tr>
+                <tr>
+                    <td>disconnect</td>
+                    <td>User closes app</td>
+                    <td>Remove from map, broadcast new list</td>
+                </tr>
+            </table>
+
+            <h3>4.2 Authentication Controller</h3>
+            <p><strong>File:</strong> <code>backend/src/controller/authController.js</code></p>
+
+            <h4>signup(req, res)</h4>
+            <pre><code>POST /api/auth/signup
+Validates: fullname, email, password (min 6 chars)
+- Checks if email already exists
+- Hashes password with bcrypt (salt: 10)
+- Creates new User document
+- Generates JWT token (HttpOnly cookie)
+- Returns: User object (no password)
+Error: 400 for validation, 500 for server</code></pre>
+
+            <h4>login(req, res)</h4>
+            <pre><code>POST /api/auth/login
+Validates: email, password
+- Finds user by email
+- Compares password hash
+- Generates JWT token
+- Returns: User object
+Error: 400 if email/password invalid</code></pre>
+
+            <h4>logout(req, res)</h4>
+            <pre><code>POST /api/auth/logout
+- Clears JWT cookie (maxAge: 0)
+- Returns: Success message</code></pre>
+
+            <h4>checkAuth(req, res)</h4>
+            <pre><code>GET /api/auth/check (Protected)
+- Middleware validates JWT
+- Returns current authenticated user
+- Used on page load to restore session</code></pre>
+
+            <h4>updateProfile(req, res)</h4>
+            <pre><code>PUT /api/auth/update-profile (Protected)
+Body: { profilePic: base64 image }
+- Uploads image to Cloudinary
+- Gets secure URL back
+- Updates user's profilePic in DB
+- Returns: Updated user object</code></pre>
+
+            <h3>4.3 Message Controller</h3>
+            <p><strong>File:</strong> <code>backend/src/controller/messageController.js</code></p>
+
+            <h4>getUser(req, res)</h4>
+            <pre><code>GET /api/messages/users (Protected)
+- Fetches all users EXCEPT logged-in user
+- Excludes password field
+- Includes: fullname, email, profilePic, lastMessageTime
+- Used to populate sidebar
+Returns: Array of user objects</code></pre>
+
+            <h4>getMessage(req, res)</h4>
+            <pre><code>GET /api/messages/:userId (Protected)
+- Finds all messages between current user and target user
+- Query: senderId=current AND receiverId=target OR vice versa
+- Returns sorted by createdAt
+- Used to load chat history</code></pre>
+
+            <h4>sendMessage(req, res) - Production-Grade Implementation</h4>
+            
+            <p><strong>Endpoint:</strong> <code>POST /api/messages/send/:receiverId</code> <span class="badge backend">Protected Route</span></p>
+            <p><strong>Request Body:</strong> <code>{ text?: String, image?: Base64String }</code></p>
+            <p><strong>Purpose:</strong> Handles complete end-to-end message delivery including validation, media processing, database persistence, and real-time socket emission.</p>
+            
+            <h4>Detailed Flow & Logic:</h4>
+            <pre><code>/**
+ * Send a message to a specific user
+ * Handles both text and image messages with real-time delivery
+ * 
+ * @param {Object} req - Express request object
+ * @param {String} req.user.id - Authenticated user ID (from JWT)
+ * @param {String} req.params.receiverId - Target user ID
+ * @param {String} req.body.text - Message text content (optional)
+ * @param {String} req.body.image - Base64 image data (optional)
+ * 
+ * @param {Object} res - Express response object
+ * @returns {JSON} Created message object or error
+ */
+
+const sendMessage = async (req, res) => {
+  try {
+    // 1. VALIDATION PHASE
+    // ==================
+    const { receiverId } = req.params;
+    const { text, image } = req.body;
+    const senderId = req.user._id;  // From JWT middleware
+
+    // Validate receiver exists
+    const receiver = await User.findById(receiverId);
+    if (!receiver) {
+      return res.status(404).json({ 
+        error: "Receiver not found",
+        code: "USER_NOT_FOUND" 
+      });
+    }
+
+    // Validate message content (at least text or image)
+    if (!text && !image) {
+      return res.status(400).json({ 
+        error: "Message must contain text or image",
+        code: "EMPTY_MESSAGE" 
+      });
+    }
+
+    // Prevent self-messaging
+    if (senderId.toString() === receiverId) {
+      return res.status(400).json({ 
+        error: "Cannot send message to yourself",
+        code: "SELF_MESSAGE" 
+      });
+    }
+
+    // 2. IMAGE PROCESSING PHASE (if image provided)
+    // =============================================
+    let imageUrl = null;
+    
+    if (image) {
+      try {
+        // Upload to Cloudinary with optimization
+        const uploadResponse = await cloudinary.uploader.upload(image, {
+          folder: "chatapp/messages",
+          resource_type: "auto",
+          quality: "auto:best",  // Auto-optimize quality
+          width: 800,            // Max width for optimization
+          crop: "limit",
+          fetch_format: "auto"   // Auto format conversion (WebP, etc)
+        });
+        
+        imageUrl = uploadResponse.secure_url;
+        
+        // Validate upload success
+        if (!imageUrl) {
+          throw new Error("Failed to get image URL from Cloudinary");
+        }
+      } catch (uploadError) {
+        console.error("Cloudinary upload error:", uploadError);
+        return res.status(500).json({ 
+          error: "Image upload failed",
+          code: "UPLOAD_ERROR",
+          details: uploadError.message 
+        });
+      }
+    }
+
+    // 3. DATABASE STORAGE PHASE
+    // ========================
+    try {
+      const newMessage = new Message({
+        senderId,
+        receiverId,
+        text: text || null,
+        image: imageUrl,
+        timestamp: new Date()  // Explicit timestamp
+      });
+
+      // Validate message against schema before saving
+      await newMessage.validate();
+      
+      // Save to database
+      const savedMessage = await newMessage.save();
+      
+      // Populate sender & receiver info for response
+      const populatedMessage = await savedMessage.populate([
+        { path: 'senderId', select: 'fullname profilePic email' },
+        { path: 'receiverId', select: 'fullname profilePic email' }
+      ]);
+
+    } catch (dbError) {
+      console.error("Database save error:", dbError);
+      return res.status(500).json({ 
+        error: "Failed to save message",
+        code: "DB_ERROR",
+        details: dbError.message 
+      });
+    }
+
+    // 4. UPDATE RECENT CONVERSATIONS (LastMessageTime)
+    // ================================================
+    try {
+      // Update sender's recent view time
+      await User.findByIdAndUpdate(
+        senderId,
+        { lastMessageTime: new Date() },
+        { new: true }
+      );
+
+      // Update receiver's recent view time
+      await User.findByIdAndUpdate(
+        receiverId,
+        { lastMessageTime: new Date() },
+        { new: true }
+      );
+    } catch (updateError) {
+      console.error("Could not update lastMessageTime:", updateError);
+      // Non-critical error - continue with response
+    }
+
+    // 5. REAL-TIME DELIVERY (Socket.IO)
+    // =================================
+    try {
+      // Get receiver's socket ID from active connections map
+      const receiverSocketId = getReciverScoketId(receiverId);
+      
+      if (receiverSocketId) {
+        // Receiver is online - emit in real-time
+        io.to(receiverSocketId).emit('newMessage', {
+          _id: savedMessage._id,
+          senderId,
+          receiverId,
+          text: text || null,
+          image: imageUrl,
+          createdAt: savedMessage.createdAt,
+          sender: {
+            fullname: req.user.fullname,
+            profilePic: req.user.profilePic
+          }
+        });
+        
+        // Also emit to sender for message sync (multi-device support)
+        const senderSocketId = getReciverScoketId(senderId);
+        if (senderSocketId) {
+          io.to(senderSocketId).emit('messageSent', {
+            status: "delivered",
+            messageId: savedMessage._id
+          });
+        }
+      }
+      // If receiver offline: message stored in DB, will load when they come online
+      
+    } catch (socketError) {
+      console.error("Socket.IO emit error:", socketError);
+      // Non-critical error - message is still saved in DB
+    }
+
+    // 6. SUCCESS RESPONSE
+    // ===================
+    return res.status(201).json({
+      success: true,
+      message: "Message sent successfully",
+      data: {
+        _id: savedMessage._id,
+        senderId,
+        receiverId,
+        text,
+        image: imageUrl,
+        createdAt: savedMessage.createdAt,
+        status: receiverSocketId ? "delivered" : "pending"
+      }
+    });
+
+  } catch (error) {
+    console.error("Unexpected error in sendMessage:", error);
+    return res.status(500).json({ 
+      error: "Internal server error",
+      code: "INTERNAL_ERROR",
+      details: error.message 
+    });
+  }
+};
+
+export default sendMessage;</code></pre>
+
+            <h4>Key Improvements Over Original Implementation:</h4>
+            <div class="feature-box">
+              <ul>
+                <li><strong>Validation Layer:</strong> Checks receiver exists, message isn't empty, prevents self-messaging</li>
+                <li><strong>Image Optimization:</strong> Automatic quality optimization, format conversion, and size limiting on Cloudinary</li>
+                <li><strong>Error Handling:</strong> Specific error codes for client-side handling, detailed logging</li>
+                <li><strong>Database Integrity:</strong> Schema validation before save, transaction-like behavior</li>
+                <li><strong>Recent Conversations:</strong> Updates both sender and receiver's lastMessageTime for proper chat sorting</li>
+                <li><strong>Offline Support:</strong> Messages stored in DB even if receiver is offline, synced on reconnection</li>
+                <li><strong>Multi-Device Support:</strong> Emits message sent status back to sender</li>
+                <li><strong>Non-Blocking Failures:</strong> Non-critical operations (Socket, lastMessageTime) don't fail the entire request</li>
+                <li><strong>Enhanced Response:</strong> Includes delivery status (delivered/pending) based on receiver's online status</li>
+              </ul>
+            </div>
+
+            <h4>Error Handling Matrix:</h4>
+            <table>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Status Code</th>
+                    <th>Error Code</th>
+                    <th>User Action</th>
+                </tr>
+                <tr>
+                    <td>Receiver not found</td>
+                    <td>404</td>
+                    <td>USER_NOT_FOUND</td>
+                    <td>Show: "User not available"</td>
+                </tr>
+                <tr>
+                    <td>Empty message (no text/image)</td>
+                    <td>400</td>
+                    <td>EMPTY_MESSAGE</td>
+                    <td>Show: "Message cannot be empty"</td>
+                </tr>
+                <tr>
+                    <td>Image upload failure</td>
+                    <td>500</td>
+                    <td>UPLOAD_ERROR</td>
+                    <td>Show: "Failed to upload image"</td>
+                </tr>
+                <tr>
+                    <td>Database save failure</td>
+                    <td>500</td>
+                    <td>DB_ERROR</td>
+                    <td>Show: "Failed to send message"</td>
+                </tr>
+                <tr>
+                    <td>Unexpected error</td>
+                    <td>500</td>
+                    <td>INTERNAL_ERROR</td>
+                    <td>Show: "Something went wrong"</td>
+                </tr>
+            </table>
+
+            <h4>Frontend Integration Example:</h4>
+            <pre><code>// Frontend: sending a message with error handling
+const sendMessage = async (text, imageFile) => {
+  try {
+    let imageData = null;
+    
+    // Convert image to base64 if provided
+    if (imageFile) {
+      imageData = await new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.readAsDataURL(imageFile);
+      });
+    }
+
+    // Call backend API
+    const response = await axios.post(
+      `/api/messages/send/${selectedUser._id}`,
+      { text, image: imageData },
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+
+    if (response.data.success) {
+      // Message sent successfully
+      if (response.data.data.status === "delivered") {
+        showToast("Message delivered", "success");
+      } else if (response.data.data.status === "pending") {
+        showToast("Message sent (pending delivery)", "info");
+      }
+      
+      // Update chat UI with new message
+      addMessageToChat(response.data.data);
+    }
+  } catch (error) {
+    // Handle different error codes
+    switch (error.response.data.code) {
+      case "EMPTY_MESSAGE":
+        showToast("Message cannot be empty", "error");
+        break;
+      case "UPLOAD_ERROR":
+        showToast("Failed to upload image", "error");
+        break;
+      case "USER_NOT_FOUND":
+        showToast("User not found", "error");
+        break;
+      default:
+        showToast("Failed to send message", "error");
+    }
+  }
+};</code></pre>
+
+            <h3>4.4 Routes & Middleware</h3>
+
+            <h4>Authentication Routes</h4>
+            <pre><code>POST   /api/auth/signup            → signup
+POST   /api/auth/login             → login
+POST   /api/auth/logout            → logout
+PUT    /api/auth/update-profile    → updateProfile (Protected)
+GET    /api/auth/check             → checkAuth (Protected)</code></pre>
+
+            <h4>Message Routes</h4>
+            <pre><code>GET    /api/messages/users         → getUser (Protected)
+GET    /api/messages/:userId      → getMessage (Protected)
+POST   /api/messages/send/:id     → sendMessage (Protected)</code></pre>
+
+            <h4>Auth Middleware (protectRoute)</h4>
+            <pre><code>- Verifies JWT from HttpOnly cookie
+- Decodes token with JWT_SECRET
+- Attaches user object to req.user
+- Calls next() if valid
+- Returns 401 if invalid/missing</code></pre>
+
+            <div class="page-break"></div>
+
+            <!-- 4.5 COMPLETE SYSTEM ARCHITECTURE & DATA FLOW -->
+            <h2>4.5 Complete System Architecture & Data Flow Diagram</h2>
+
+            <h3>End-to-End Message Sending Flow</h3>
+            <div class="flow-diagram">Client (Browser)                    Server (Node.js/Express)              Database                Socket.IO
+      |                              |                              |                      |
+      |--- User clicks Send ----->   |                              |                      |
+      |                              |                              |                      |
+      |     (Message Input)          |--- Validate JWT ------------>|                      |
+      |     {text, image}            |                              |                      |
+      |                              |<--- User Data & Auth OK ------|                      |
+      |                              |                              |                      |
+      |                              |--- Upload Image to CD ------->| (Cloudinary)        |
+      |<--------- Image URL ----------|<--- Image URL Return --------|                      |
+      |                              |                              |                      |
+      |                              |--- Save Message in DB ------->|                      |
+      |                              |                              |--- Store Message ----|
+      |                              |<--- Confirmation + ID --------|                      |
+      |                              |                              |                      |
+      |                              |--- Update lastMessageTime --->|                      |
+      |                              |<--- Update Confirmed ---------|                      |
+      |                              |                              |                      |
+      |                              |--- Get Receiver Socket ID --->|                      |
+      |                              |<--- Socket ID (if online) ----|                      |
+      |                              |                              |                      |
+      |                              |----> Emit 'newMessage' ------>|---> Real-Time -----> Receiver
+      |<------ Success Response -----|                              |      Delivery         (Mobile)
+      |      (Delivered/Pending)     |                              |                      |
+      |                              |                              |                      |
+      |  Show in Chat UI             |                              |                      |
+      |  (With timestamp & status)   |                              |                      |
+            </div>
+
+            <h3>Complete User Journey - Message Sending & Receiving</h3>
+            <table>
+                <tr>
+                    <th>Step</th>
+                    <th>Component/Module</th>
+                    <th>Action</th>
+                    <th>Data Involved</th>
+                </tr>
+                <tr>
+                    <td>1</td>
+                    <td>Frontend: MessageInput</td>
+                    <td>User types message & clicks Send</td>
+                    <td>text: String, image: File</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Frontend: useChatStore</td>
+                    <td>Convert image to Base64, validate inputs</td>
+                    <td>Base64 string max 5MB</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Frontend: Axios HTTP</td>
+                    <td>POST to /api/messages/send/:receiverId with JWT</td>
+                    <td>Headers: Auth cookie + body data</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Backend: Middleware</td>
+                    <td>Verify JWT token, extract user ID</td>
+                    <td>JWT decoded → user._id, email, fullname</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Backend: sendMessage()</td>
+                    <td>Validate receiver exists & message not empty</td>
+                    <td>receiverId from DB lookup</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Backend: Cloudinary</td>
+                    <td>Upload image with optimization</td>
+                    <td>Secure URL returned from Cloudinary</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Backend: MongoDB</td>
+                    <td>Save Message document</td>
+                    <td>senderId, receiverId, text, imageUrl, timestamp</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>Backend: MongoDB</td>
+                    <td>Update sender & receiver lastMessageTime</td>
+                    <td>New Date() → lastMessageTime</td>
+                </tr>
+                <tr>
+                    <td>9</td>
+                    <td>Backend: Socket.IO</td>
+                    <td>Check if receiver is online</td>
+                    <td>userSocketMap[receiverId]</td>
+                </tr>
+                <tr>
+                    <td>10</td>
+                    <td>Backend: Socket.IO</td>
+                    <td>Emit 'newMessage' to receiver's socket</td>
+                    <td>Message object with sender info</td>
+                </tr>
+                <tr>
+                    <td>11</td>
+                    <td>Frontend: Socket Listener</td>
+                    <td>Receive 'newMessage' event in real-time</td>
+                    <td>Message object from socket</td>
+                </tr>
+                <tr>
+                    <td>12</td>
+                    <td>Frontend: useChatStore</td>
+                    <td>Add message to messages array, update UI</td>
+                    <td>Zustand state update</td>
+                </tr>
+                <tr>
+                    <td>13</td>
+                    <td>Frontend: ChatContainer</td>
+                    <td>Render message in chat with animation</td>
+                    <td>Re-render with new message bubble</td>
+                </tr>
+                <tr>
+                    <td>14</td>
+                    <td>Frontend: Sidebar</td>
+                    <td>Update recent conversations list order</td>
+                    <td>Sort by latestMessageTime (Most Recent First)</td>
+                </tr>
+            </table>
+
+            <h3>Authentication & Session Management Flow</h3>
+            <pre><code>User Signup:
+User -----> SignupPage (UI) -----> Axios POST /api/auth/signup
+                                         |
+                                         v
+                            Backend validates email unique
+                            Hash password with bcrypt(10)
+                            Create User document
+                            Generate JWT token
+                                         |
+                                         v
+                            Send HttpOnly Cookie + User Object
+                                         |
+                                         v
+Zustand useAuthStore <---- Save to localStorage (authUser)
+                            Initialize Socket connection
+                                         |
+                                         v
+Redirect to Home (Chat Page)
+
+---
+
+User Login:
+User -----> LoginPage (UI) -----> Axios POST /api/auth/login
+                                         |
+                                         v
+                            Find user by email
+                            Compare password hash
+                            Generate JWT token
+                                         |
+                                         v
+                            Send HttpOnly Cookie + User Object
+                                         |
+                                         v
+Zustand useAuthStore <---- Save to localStorage (authUser)
+                            Initialize Socket connection
+                                         |
+                                         v
+Redirect to Home (Chat Page)
+
+---
+
+Page Refresh/Reload:
+App Loaded -----> useEffect() calls checkAuth()
+                         |
+                         v
+              GET /api/auth/check (Protected)
+                         |
+                         v
+              JWT from cookie validated
+              Return current user
+                         |
+                         v
+              Zustand useAuthStore restored
+              Socket reconnected
+                         |
+                         v
+              User session persisted
+</code></pre>
+
+            <h3>Real-Time Online Status Management</h3>
+            <pre><code>CLIENT CONNECTS:
+User opens app or reconnects
+         |
+         v
+Socket Connection Established (Socket.IO handshake)
+         |
+         v
+'connection' event triggered on backend
+         |
+         v
+getSocketId(userId) stored in userSocketMap[userId] = socketId
+         |
+         v
+Broadcast 'get-online-users' to ALL connected clients
+         |
+         v
+All frontend stores update: authStore.onlineUsers = [list]
+         |
+         v
+Render green "Online" badge next to user names in Sidebar
+
+---
+
+CLIENT DISCONNECTS (closes browser/app):
+User closes browser or network lost
+         |
+         v
+'disconnect' event triggered on backend
+         |
+         v
+Remove from userSocketMap[userId]
+         |
+         v
+Broadcast 'get-online-users' to ALL remaining clients
+         |
+         v
+Remove user from onlineUsers in all frontend stores
+         |
+         v
+Render gray "Offline" badge instead
+
+---
+
+SEND MESSAGE TO OFFLINE USER:
+Message saved in DB with timestamp
+         |
+         v
+userSocketMap[receiverId] is undefined (not online)
+         |
+         v
+Socket.IO emit skipped
+         |
+         v
+Response: { status: "pending" } to sender
+         |
+         v
+When receiver reconnects:
+  - Socket 'connection' event
+  - Frontend loads chat messages from DB
+  - getMessage(/api/messages/:userId) returns ALL messages
+  - Both old pending messages + new messages loaded
+</code></pre>
+
+            <h3>Modules & Tools Used - Detailed Explanation</h3>
+            <table>
+                <tr>
+                    <th>Module/Tool</th>
+                    <th>Layer</th>
+                    <th>Purpose</th>
+                    <th>How It's Used</th>
+                </tr>
+                <tr>
+                    <td><strong>Node.js</strong></td>
+                    <td>Runtime</td>
+                    <td>JavaScript runtime for backend</td>
+                    <td>Execute all backend code server-side</td>
+                </tr>
+                <tr>
+                    <td><strong>Express.js</strong></td>
+                    <td>Backend</td>
+                    <td>Web server framework</td>
+                    <td>Handle HTTP routes, middleware, request/response</td>
+                </tr>
+                <tr>
+                    <td><strong>Socket.IO</strong></td>
+                    <td>Backend + Frontend</td>
+                    <td>Real-time bidirectional communication</td>
+                    <td>WebSocket for instant message delivery, online status</td>
+                </tr>
+                <tr>
+                    <td><strong>MongoDB</strong></td>
+                    <td>Database</td>
+                    <td>NoSQL document database</td>
+                    <td>Store Users, Messages, relationships</td>
+                </tr>
+                <tr>
+                    <td><strong>Mongoose</strong></td>
+                    <td>Backend</td>
+                    <td>MongoDB ODM (Object Document Mapper)</td>
+                    <td>Define schemas, validate data, run queries</td>
+                </tr>
+                <tr>
+                    <td><strong>JWT (jsonwebtoken)</strong></td>
+                    <td>Backend</td>
+                    <td>Token-based authentication</td>
+                    <td>Generate tokens on login, verify on protected routes</td>
+                </tr>
+                <tr>
+                    <td><strong>Bcryptjs</strong></td>
+                    <td>Backend</td>
+                    <td>Password hashing & security</td>
+                    <td>Hash passwords during signup, compare on login</td>
+                </tr>
+                <tr>
+                    <td><strong>Cloudinary</strong></td>
+                    <td>Backend</td>
+                    <td>Image upload & CDN storage</td>
+                    <td>Store message images, return optimized URLs</td>
+                </tr>
+                <tr>
+                    <td><strong>React</strong></td>
+                    <td>Frontend</td>
+                    <td>UI library</td>
+                    <td>Build interactive components, manage DOM updates</td>
+                </tr>
+                <tr>
+                    <td><strong>Zustand</strong></td>
+                    <td>Frontend</td>
+                    <td>State management library</td>
+                    <td>Store authUser, messages, users, online status globally</td>
+                </tr>
+                <tr>
+                    <td><strong>React Router</strong></td>
+                    <td>Frontend</td>
+                    <td>Client-side routing</td>
+                    <td>Navigate between Login, Signup, Home, Profile pages</td>
+                </tr>
+                <tr>
+                    <td><strong>Axios</strong></td>
+                    <td>Frontend</td>
+                    <td>HTTP client</td>
+                    <td>Make API requests to backend with interceptors</td>
+                </tr>
+                <tr>
+                    <td><strong>TailwindCSS</strong></td>
+                    <td>Frontend</td>
+                    <td>CSS utility framework</td>
+                    <td>Style components with utility classes</td>
+                </tr>
+                <tr>
+                    <td><strong>DaisyUI</strong></td>
+                    <td>Frontend</td>
+                    <td>Component library (Tailwind-based)</td>
+                    <td>Pre-built responsive components (buttons, modals, cards)</td>
+                </tr>
+                <tr>
+                    <td><strong>React Hot Toast</strong></td>
+                    <td>Frontend</td>
+                    <td>Toast notifications</td>
+                    <td>Show success/error messages to user</td>
+                </tr>
+                <tr>
+                    <td><strong>MongoDB Atlas</strong></td>
+                    <td>Deployment</td>
+                    <td>Cloud MongoDB hosting</td>
+                    <td>Host production database with backups</td>
+                </tr>
+                <tr>
+                    <td><strong>Render.com</strong></td>
+                    <td>Deployment</td>
+                    <td>Platform as a Service (PaaS)</td>
+                    <td>Host both frontend and backend applications</td>
+                </tr>
+                <tr>
+                    <td><strong>GitHub</strong></td>
+                    <td>Version Control</td>
+                    <td>Git repository hosting</td>
+                    <td>Store code, version history, deploy via webhooks</td>
+                </tr>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- 5. FRONTEND ARCHITECTURE -->
+            <h2>5. Frontend Architecture</h2>
+
+            <h3>5.1 State Management with Zustand</h3>
+            <p>Zustand is used for simple, lightweight state management without Redux complexity.</p>
+
+            <h3>Store 1: useAuthStore</h3>
+            <p><strong>File:</strong> <code>frontend/src/store/useAuthStore.js</code></p>
+
+            <h4>State Variables:</h4>
+            <table>
+                <tr>
+                    <th>Variable</th>
+                    <th>Type</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>authUser</td>
+                    <td>Object | null</td>
+                    <td>Current logged-in user data</td>
+                </tr>
+                <tr>
+                    <td>isSigningIn</td>
+                    <td>Boolean</td>
+                    <td>Signup loading state</td>
+                </tr>
+                <tr>
+                    <td>isLoggingIn</td>
+                    <td>Boolean</td>
+                    <td>Login loading state</td>
+                </tr>
+                <tr>
+                    <td>isUpdatingProfile</td>
+                    <td>Boolean</td>
+                    <td>Profile update loading state</td>
+                </tr>
+                <tr>
+                    <td>isCheckingAuth</td>
+                    <td>Boolean</td>
+                    <td>Initial auth verification</td>
+                </tr>
+                <tr>
+                    <td>onlineUser</td>
+                    <td>Array[String]</td>
+                    <td>User IDs currently online</td>
+                </tr>
+                <tr>
+                    <td>socket</td>
+                    <td>Socket Instance</td>
+                    <td>Socket.IO connection</td>
+                </tr>
+            </table>
+
+            <h4>Key Functions:</h4>
+
+            <ul>
+                <li><code>checkAuth()</code> - Verify session on page load</li>
+                <li><code>signup(Data)</code> - Create new user account</li>
+                <li><code>login(Data)</code> - Authenticate user</li>
+                <li><code>logout()</code> - End session</li>
+                <li><code>updateProfile(Data)</code> - Change profile picture</li>
+                <li><code>connectSocket()</code> - Initialize WebSocket connection</li>
+                <li><code>disconnectSocket()</code> - Close WebSocket connection</li>
+            </ul>
+
+            <h3>Store 2: useChatStore</h3>
+            <p><strong>File:</strong> <code>frontend/src/store/usechatstore.js</code></p>
+
+            <h4>State Variables:</h4>
+            <table>
+                <tr>
+                    <th>Variable</th>
+                    <th>Type</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>message</td>
+                    <td>Array</td>
+                    <td>Messages in current chat</td>
+                </tr>
+                <tr>
+                    <td>users</td>
+                    <td>Array</td>
+                    <td>All users for sidebar</td>
+                </tr>
+                <tr>
+                    <td>selecteduser</td>
+                    <td>Object | null</td>
+                    <td>Currently selected chat user</td>
+                </tr>
+                <tr>
+                    <td>isusersloading</td>
+                    <td>Boolean</td>
+                    <td>Users fetch loading</td>
+                </tr>
+                <tr>
+                    <td>ismessagesloading</td>
+                    <td>Boolean</td>
+                    <td>Messages fetch loading</td>
+                </tr>
+                <tr>
+                    <td>latestmsgRecive</td>
+                    <td>Object | null</td>
+                    <td>Latest received message</td>
+                </tr>
+            </table>
+
+            <h4>Key Functions:</h4>
+
+            <ul>
+                <li><code>getuser()</code> - Fetch all users from backend</li>
+                <li><code>getmessages(userId)</code> - Load chat history</li>
+                <li><code>sendmessage(messagedata)</code> - Send new message</li>
+                <li><code>subscribetoMessages()</code> - Listen for messages from selected user</li>
+                <li><code>subscribetoAllMessages()</code> - Global listener for all incoming messages</li>
+                <li><code>unsubscribetoMessages()</code> - Clean up socket listeners</li>
+                <li><code>setselecteduser(user)</code> - Set active chat</li>
+            </ul>
+
+            <h3>Store 3: useThemeStore</h3>
+            <p><strong>File:</strong> <code>frontend/src/store/useThemeStore.js</code></p>
+
+            <pre><code>State:
+- theme: String (stored in localStorage)
+
+Functions:
+- setTheme(theme): Update theme + persist to localStorage</code></pre>
+
+            <h3>5.2 Routing</h3>
+            <table>
+                <tr>
+                    <th>Route</th>
+                    <th>Component</th>
+                    <th>Protected</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>/</td>
+                    <td>Home</td>
+                    <td>✓ Auth Required</td>
+                    <td>Main chat interface</td>
+                </tr>
+                <tr>
+                    <td>/signup</td>
+                    <td>SignupPage</td>
+                    <td>✓ Guest Only</td>
+                    <td>User registration</td>
+                </tr>
+                <tr>
+                    <td>/login</td>
+                    <td>LoginPage</td>
+                    <td>✓ Guest Only</td>
+                    <td>User authentication</td>
+                </tr>
+                <tr>
+                    <td>/profile</td>
+                    <td>ProfilePage</td>
+                    <td>✓ Auth Required</td>
+                    <td>User profile & settings</td>
+                </tr>
+                <tr>
+                    <td>/settings</td>
+                    <td>SettingsPage</td>
+                    <td>-</td>
+                    <td>App preferences</td>
+                </tr>
+            </table>
+
+            <h3>5.3 Main Components</h3>
+            <table>
+                <tr>
+                    <th>Component</th>
+                    <th>Purpose</th>
+                    <th>Key Props/State</th>
+                </tr>
+                <tr>
+                    <td>NavBar</td>
+                    <td>Top navigation & user menu</td>
+                    <td>authUser, logout</td>
+                </tr>
+                <tr>
+                    <td>Sidebar</td>
+                    <td>User list (sorted by lastMessageTime)</td>
+                    <td>users, selecteduser, onlineUser</td>
+                </tr>
+                <tr>
+                    <td>ChatContainer</td>
+                    <td>Main message display area</td>
+                    <td>message, selecteduser</td>
+                </tr>
+                <tr>
+                    <td>ChatHeader</td>
+                    <td>Selected user info header</td>
+                    <td>selecteduser, onlineUser</td>
+                </tr>
+                <tr>
+                    <td>MessageInput</td>
+                    <td>Send message input field</td>
+                    <td>sendmessage, loading state</td>
+                </tr>
+                <tr>
+                    <td>NochatSelected</td>
+                    <td>Placeholder when no chat selected</td>
+                    <td>-</td>
+                </tr>
+            </table>
+
+            <div class="page-break"></div>
+
+            <!-- 6. SOCKET.IO REAL-TIME COMMUNICATION -->
+            <h2>6. Real-Time Communication (Socket.IO) - Detailed Architecture</h2>
+
+            <h3>What is Socket.IO?</h3>
+            <div class="feature-box">
+                <p>Socket.IO is a library that enables real-time, bidirectional, event-based communication between a browser client and a server. It abstracts WebSocket technology and provides fallback mechanisms for older browsers.</p>
+                <ul>
+                    <li><strong>WebSocket:</strong> Primary transport (TCP-based persistent connection)</li>
+                    <li><strong>Fallback:</strong> HTTP long-polling (if WebSocket unavailable)</li>
+                    <li><strong>Auto-reconnection:</strong> Automatic retry on disconnect</li>
+                    <li><strong>Event-driven:</strong> Emit & listen to custom events</li>
+                    <li><strong>Room/Namespace support:</strong> Broadcast to specific users or groups</li>
+                </ul>
+            </div>
+
+            <h3>Socket.IO Connection Flow</h3>
+            <pre><code>INITIALIZATION (On App Load):
+
+1. App.jsx useEffect() calls checkAuth()
+2. If authUser exists:
+   - authStore.connectSocket() is called
+   
+3. connectSocket() in useAuthStore:
+   const socket = io('http://backend-url', {
+     reconnectionDelay: 1000,
+     reconnectionDelayMax: 5000,
+     reconnectionAttempts: 5,
+     query: { userId: authUser._id }  // ← Send userId in handshake
+   });
+   
+4. Server receives 'connection' event:
+   socket.on('connection', (socket) => {
+     const userId = socket.handshake.query.userId;
+     
+     // Store in map: userId → socketId
+     userSocketMap[userId] = socket.id;
+     
+     // Broadcast online users to ALL clients
+     io.emit('get-online-users', Object.keys(userSocketMap));
+   });
+
+5. Frontend receives 'get-online-users':
+   socket.on('get-online-users', (onlineUsers) => {
+     // onlineUsers = [userId1, userId2, userId3, ...]
+     authStore.setOnlineUsers(onlineUsers);
+   });
+
+6. Frontend now knows who's online:
+   - Show green dot next to online users in Sidebar
+   - Show gray dot next to offline users
+   - Send messages with "delivered" or "pending" status
+</code></pre>
+
+            <h3>Complete Message Real-Time Delivery Flow</h3>
+            <div class="flow-diagram">
+SENDER (User A)                    BACKEND                        RECEIVER (User B)
+        |                             |                                 |
+        |---- Click Send ----->       |                                 |
+        |                             |                                 |
+        |---- HTTP POST -------->     |                                 |
+        |  /api/messages/send/:B      |                                 |
+        |  {text, image}              |                                 |
+        |                             |                                 |
+        |                          Save to DB                           |
+        |                             |                                 |
+        |                          Check if B online:                   |
+        |                          userSocketMap[B]                     |
+        |                             |                                 |
+        |                          Get socket ID (exists!)              |
+        |                             |                                 |
+        |                        Emit 'newMessage'                      |
+        |                        to socket B  --------> Socket receives |
+        |                             |                  'newMessage'   |
+        |                             |                  event          |
+        |                             |                       |         |
+        |                             |                       v         |
+        |                             |                  useChatStore   |
+        |                             |                  updates state  |
+        |                             |                       |         |
+        |                             |                       v         |
+        |                             |                  Re-render chat |
+        |                             |                       |         |
+        |<---- HTTP Response ----     |                       |         |
+        | { status: "delivered" }     |                       |         |
+        |       |                     |                       |         |
+        |       v                     |                       |         |
+        | Show "Delivered" badge      |                  Message bubble |
+        | (checkmark icon)            |                  appears with   |
+        |                             |                  timestamp      |
+            </div>
+
+            <h3>Backend Socket.IO Implementation</h3>
+            <pre><code>// backend/src/lib/socket.js
+
+import { Server } from "socket.io";
+import http from "http";
+import express from "express";
+
+const app = express();
+const server = http.createServer(app);
+
+const io = new Server(server, {
+  cors: {
+    origin: "http://frontend-url",
+    credentials: true,
+    methods: ["GET", "POST"]
+  }
+});
+
+// Global map to store userId → socketId mapping
+export const userSocketMap = {};  // { userId: "socket-id-xyz" }
+
+// Get receiver's socket ID (if online)
+export const getReciverScoketId = (userId) => {
+  return userSocketMap[userId];
+};
+
+// Socket.IO Event Handlers
+io.on("connection", (socket) => {
+  console.log("New client connected:", socket.id);
+  
+  // Get userId from query parameters (sent during handshake)
+  const userId = socket.handshake.query.userId;
+  
+  if (userId) {
+    // Store the socket mapping
+    userSocketMap[userId] = socket.id;
+    console.log("User online:", userId, "→", socket.id);
+  }
+  
+  // Broadcast online users to all clients
+  io.emit("get-online-users", Object.keys(userSocketMap));
+  
+  // Listen for disconnect
+  socket.on("disconnect", () => {
+    console.log("User disconnected:", userId);
+    
+    // Remove from map
+    delete userSocketMap[userId];
+    
+    // Broadcast updated online list
+    io.emit("get-online-users", Object.keys(userSocketMap));
+  });
+  
+  // Handle custom events if needed
+  socket.on("typing", (data) => {
+    const receiverSocket = getReciverScoketId(data.receiverId);
+    if (receiverSocket) {
+      io.to(receiverSocket).emit("userTyping", {
+        senderId: data.senderId
+      });
+    }
+  });
+});
+
+export default io;
+</code></pre>
+
+            <h3>Frontend Socket.IO Implementation</h3>
+            <pre><code>// frontend/src/store/useAuthStore.js (Socket connection part)
+
+import { io } from "socket.io-client";
+
+const authStore = create((set, get) => ({
+  socket: null,
+  onlineUser: [],
+  
+  connectSocket: () => {
+    const authUser = get().authUser;
+    
+    if (!authUser) return;
+    
+    try {
+      // Create socket connection with userId in query
+      const socket = io("http://backend-url", {
+        query: { userId: authUser._id },
+        reconnectionDelay: 1000,
+        reconnectionDelayMax: 5000,
+        reconnectionAttempts: 5,
+        transports: ["websocket", "polling"]  // Use WebSocket first, fallback to polling
+      });
+      
+      // Listen for online users broadcast
+      socket.on("get-online-users", (onlineUsers) => {
+        console.log("Online users:", onlineUsers);
+        set({ onlineUser: onlineUsers });
+      });
+      
+      // Store socket instance globally
+      set({ socket });
+      
+    } catch (error) {
+      console.error("Socket connection error:", error);
+    }
+  },
+  
+  disconnectSocket: () => {
+    const socket = get().socket;
+    if (socket) {
+      socket.disconnect();
+      set({ socket: null });
+    }
+  }
+}));
+
+// frontend/src/store/useChatStore.js (Message listener part)
+
+const chatStore = create((set, get) => ({
+  messages: [],
+  
+  subscribetoAllMessages: () => {
+    const socket = authStore((state) => state.socket);
+    
+    if (!socket) return;
+    
+    // Listen for incoming messages from ANY user
+    socket.on("newMessage", (newMessage) => {
+      console.log("New message received:", newMessage);
+      
+      const selecteduser = get().selecteduser;
+      
+      // Only add to messages if from selected user
+      if (selecteduser && newMessage.senderId === selecteduser._id) {
+        set((state) => ({
+          messages: [...state.messages, newMessage]
+        }));
+      }
+      
+      // Trigger recent conversations re-sort
+      get().getuser();  // Refresh users to get updated lastMessageTime
+    });
+  },
+  
+  unsubscribetoMessages: () => {
+    const socket = authStore((state) => state.socket);
+    if (socket) {
+      socket.off("newMessage");
+    }
+  }
+}));
+</code></pre>
+
+            <h3>Socket Events Reference - Complete</h3>
+            <table>
+                <tr>
+                    <th>Event Name</th>
+                    <th>Emitter</th>
+                    <th>Receiver</th>
+                    <th>Payload</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><strong>connection</strong></td>
+                    <td>Socket.IO</td>
+                    <td>Backend (auto)</td>
+                    <td>-</td>
+                    <td>Triggered when client connects. Backend stores userId → socketId mapping.</td>
+                </tr>
+                <tr>
+                    <td><strong>get-online-users</strong></td>
+                    <td>Backend</td>
+                    <td>All Connected Clients</td>
+                    <td>Array<String> - User IDs</td>
+                    <td>Broadcast list of all online users to all connected clients. Triggers on connection & disconnect.</td>
+                </tr>
+                <tr>
+                    <td><strong>newMessage</strong></td>
+                    <td>Backend</td>
+                    <td>Specific Client (Receiver)</td>
+                    <td>Message Object</td>
+                    <td>Real-time message delivery. Emitted only to receiver's socket when message is sent.</td>
+                </tr>
+                <tr>
+                    <td><strong>messageSent</strong></td>
+                    <td>Backend</td>
+                    <td>Specific Client (Sender)</td>
+                    <td>{status: "delivered"}</td>
+                    <td>Confirm message delivery status to sender (multi-device sync).</td>
+                </tr>
+                <tr>
+                    <td><strong>disconnect</strong></td>
+                    <td>Socket.IO</td>
+                    <td>Backend (auto)</td>
+                    <td>-</td>
+                    <td>Triggered when client disconnects. Backend removes user from online map.</td>
+                </tr>
+            </table>
+
+            <h3>Offline Message Handling</h3>
+            <div class="highlight">
+                <strong>⚠️ Important:</strong> When a user sends a message to someone who is offline:
+                <pre><code>1. Message is saved in MongoDB database
+2. userSocketMap[receiverId] is undefined (not online)
+3. Socket.IO emit is skipped
+4. Response to sender: { status: "pending" }
+5. Frontend shows "pending" delivery status
+
+WHEN RECEIVER COMES ONLINE:
+1. Receiver opens app
+2. Socket connects → 'connection' event
+3. Frontend loads chat messages: GET /api/messages/:senderId
+4. All pending messages (stored in DB) are loaded from database
+5. Both old pending + new messages appear in chat
+6. User sees all messages seamlessly
+</code></pre>
+            </div>
+
+            <div class="page-break"></div>
+
+            <!-- 7. RECENT VIEW FEATURE -->
+            <h2>7. Recent View Feature (Latest Implementation)</h2>
+
+            <h3>Feature Overview</h3>
+            <p>Conversations automatically sort to show the most recent message first, similar to WhatsApp/Telegram. When a user receives a message, the sender's chat bubble moves to the top of the sidebar instantly.</p>
+
+            <h3>How It Works</h3>
+            
+            <h4>Step 1: Message Sent</h4>
+            <pre><code>// Frontend: usechatstore.js - sendmessage()
+const res = await axiosInstance.post(
+  `/messages/send/${selecteduser._id}`, 
+  messagedata
+);
+
+// Update receiver's lastMessageTime in frontend state
+const updatedUsers = users.map(u => 
+  u._id === selecteduser._id 
+    ? {...u, lastMessageTime: Date.now()} 
+    : u
+);
+set({users: updatedUsers});</code></pre>
+
+            <h4>Step 2: Backend Receives Message</h4>
+            <pre><code>// Backend: messageController.js - sendMessage()
+const newMessage = new Message({
+  senderId,
+  receiverId,
+  text,
+  image: imageUrl
+});
+
+await newMessage.save();
+
+// Emit to receiver's socket
+const reciverSocketId = getReciverScoketId(receiverId);
+if(reciverSocketId){
+  io.to(reciverSocketId).emit('newMessage', newMessage);
+}</code></pre>
+
+            <h4>Step 3: Receiver Gets Real-Time Update</h4>
+            <pre><code>// Frontend: usechatstore.js - subscribetoAllMessages()
+socket.on('newMessage',(newMessage)=>{
+  // Update sender's lastMessageTime
+  const users = get().users.map(u => 
+    u._id === newMessage.senderId 
+      ? {...u, lastMessageTime: Date.now()} 
+      : u
+  );
+  set({users});
+});</code></pre>
+
+            <h4>Step 4: Sidebar Re-Sorts</h4>
+            <pre><code>// Frontend: Sidebar.jsx
+const sortedUsers = [...filterdUsers].sort((a, b) => 
+  (b.lastMessageTime || 0) - (a.lastMessageTime || 0)
+);
+
+{sortedUsers.map((user) => (
+  // Render user button with sender at top!
+))}</code></pre>
+
+            <h3>Data State Throughout Flow</h3>
+            <table>
+                <tr>
+                    <th>Stage</th>
+                    <th>Sender's State</th>
+                    <th>Receiver's State</th>
+                </tr>
+                <tr>
+                    <td>1. User sends message</td>
+                    <td>receiver's lastMessageTime = now</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>2. Message in DB</td>
+                    <td>sender at top of receiver's sidebar</td>
+                    <td>-</td>
+                </tr>
+                <tr>
+                    <td>3. Socket emits newMessage</td>
+                    <td>-</td>
+                    <td>Listening for 'newMessage'</td>
+                </tr>
+                <tr>
+                    <td>4. Frontend receives event</td>
+                    <td>-</td>
+                    <td>sender's lastMessageTime = now</td>
+                </tr>
+                <tr>
+                    <td>5. State updates</td>
+                    <td>-</td>
+                    <td>Sidebar re-sorts with sender at top</td>
+                </tr>
+            </table>
+
+            <h3>Key Implementation Details</h3>
+            <ul>
+                <li><strong>Global Listener:</strong> <code>subscribetoAllMessages()</code> listens for ALL incoming messages, not just from selected user</li>
+                <li><strong>Timestamp Update:</strong> <code>lastMessageTime</code> set to <code>Date.now()</code> for instant sorting</li>
+                <li><strong>Frontend-Only State:</strong> Currently stored in React state, not persisted to database</li>
+                <li><strong>Real-Time Sorting:</strong> Sidebar auto-re-renders when users array changes</li>
+            </ul>
+
+            <div class="page-break"></div>
+
+            <!-- 8. DEPLOYMENT & DEVOPS -->
+            <h2>8. Deployment & DevOps</h2>
+
+            <h3>Current Deployment</h3>
+            <p><strong>Platform:</strong> Render.com (https://render.com)</p>
+
+            <h3>Auto-Deployment Setup</h3>
+            <ol>
+                <li>GitHub repository connected to Render</li>
+                <li>Backend service monitors repository</li>
+                <li>On every push, Render automatically redeploys</li>
+                <li>Deployment takes 2-3 minutes</li>
+            </ol>
+
+            <h3>Deployment Process</h3>
+            <pre><code>Local Development:
+git add .
+git commit -m "Your message"
+git push origin main
+
+↓ GitHub receives push ↓
+
+Render Webhook Triggered:
+- Pulls latest code
+- npm install
+- npm start
+- Health check
+
+↓ 2-3 minutes later ↓
+
+App Live with Changes!</code></pre>
+
+            <h3>Required Environment Variables</h3>
+            <table>
+                <tr>
+                    <th>Variable</th>
+                    <th>Example</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>MONGODB_URI</td>
+                    <td>mongodb+srv://user:pass@cluster.mongodb.net/chatapp</td>
+                    <td>Database connection string</td>
+                </tr>
+                <tr>
+                    <td>FRONTEND_URL</td>
+                    <td>https://chatapp.onrender.com</td>
+                    <td>Frontend URL for CORS</td>
+                </tr>
+                <tr>
+                    <td>CLOUDINARY_CLOUD_NAME</td>
+                    <td>your-cloud-name</td>
+                    <td>Cloudinary account name</td>
+                </tr>
+                <tr>
+                    <td>CLOUDINARY_API_KEY</td>
+                    <td>123456789</td>
+                    <td>Cloudinary API key</td>
+                </tr>
+                <tr>
+                    <td>CLOUDINARY_API_SECRET</td>
+                    <td>xxxxxxxxxxxxx</td>
+                    <td>Cloudinary API secret</td>
+                </tr>
+                <tr>
+                    <td>JWT_SECRET</td>
+                    <td>random-secure-string</td>
+                    <td>JWT signing secret</td>
+                </tr>
+                <tr>
+                    <td>PORT</td>
+                    <td>4000</td>
+                    <td>Backend server port</td>
+                </tr>
+                <tr>
+                    <td>NODE_ENV</td>
+                    <td>production</td>
+                    <td>Environment type</td>
+                </tr>
+            </table>
+
+            <h3>Build & Start Commands</h3>
+            <pre><code>Backend Build:
+npm install
+npm start
+
+Frontend Build:
+npm install
+npm run build
+(Generates dist/ folder)</code></pre>
+
+            <h3>CORS Configuration</h3>
+            <pre><code>const allowedOrigins = process.env.NODE_ENV === 'production' 
+  ? [process.env.FRONTEND_URL]
+  : ['http://localhost:5173'];
+
+app.use(cors({
+  origin: allowedOrigins,
+  credentials: true
+}));</code></pre>
+
+            <h3>Static File Serving</h3>
+            <pre><code>// Serve built React app from backend
+if(process.env.NODE_ENV === 'production'){
+  app.use(express.static(path.join(__dirname, '../../frontend/dist')));
+  app.use((req, res) => {
+    res.sendFile(path.resolve(__dirname, '../../frontend/dist/index.html'));
+  });
+}</code></pre>
+
+            <h3>Deployment Checklist</h3>
+            <div class="highlight">
+                <strong>Before Pushing:</strong>
+                <ul>
+                    <li>✓ Test locally (npm start in both frontend & backend)</li>
+                    <li>✓ Check all environment variables are set in Render dashboard</li>
+                    <li>✓ Verify Socket.IO CORS settings match production URL</li>
+                    <li>✓ Test authentication flow (signup → login → logout)</li>
+                    <li>✓ Test message sending & receiving</li>
+                    <li>✓ Verify image upload to Cloudinary works</li>
+                    <li>✓ Test on mobile & desktop</li>
+                </ul>
+            </div>
+
+            <div class="page-break"></div>
+
+            <!-- SUMMARY -->
+            <h2>Architecture & System Design</h2>
+
+            <h3>Complete System Architecture</h3>
+            <div class="flow-diagram">┌─────────────────────────────────────┐
+│    React Frontend Application       │
+│  (Port 5173 - Development)          │
+│  (Render Deployment - Production)   │
+└──────────┬──────────────────────────┘
+           │
+    ┌──────┴─────────────────────────┐
+    │                                │
+  HTTP/REST              WebSocket (Socket.IO)
+  (Axios)                Bidirectional Comm
+    │                                │
+┌───▼────────────────────────────────▼──────────┐
+│    Node.js/Express Backend Server              │
+│    (Port 4000 - Development)                   │
+│    (Render Deployment - Production)            │
+│  ┌──────────────────┐  ┌──────────────────┐   │
+│  │ Authentication   │  │ Message Routing  │   │
+│  │ & JWT Management │  │ & Real-Time Ops  │   │
+│  └──────────────────┘  └──────────────────┘   │
+└────┬─────────────────────────────────┬────────┘
+     │                                 │
+MongoDB Database            Cloudinary Image CDN
+(Cloud Storage)            (Media Optimization)</div>
+
+            <h3>Key Architecture Strengths</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Real-Time Performance</h4>
+                    <p>WebSocket-based communication via Socket.IO eliminates polling overhead, delivering instant message delivery with sub-second latency.</p>
+                </div>
+                <div class="card">
+                    <h4>Enterprise Security</h4>
+                    <p>JWT tokens with HttpOnly cookies, bcrypt password hashing, CORS protection, and secure API authentication patterns.</p>
+                </div>
+                <div class="card">
+                    <h4>Scalable Architecture</h4>
+                    <p>Lightweight state management with Zustand, MongoDB Atlas cloud database, and Cloudinary CDN for unlimited scaling.</p>
+                </div>
+                <div class="card">
+                    <h4>Superior User Experience</h4>
+                    <p>Real-time online indicators, automatic chat sorting, offline message persistence, and responsive mobile-first design.</p>
+                </div>
+            </div>
+
+            <h3>Files Structure</h3>
+            <pre><code>ChatApp/
+├── backend/
+│   ├── src/
+│   │   ├── index.js              (Server entry)
+│   │   ├── controller/
+│   │   │   ├── authController.js
+│   │   │   └── messageController.js
+│   │   ├── models/
+│   │   │   ├── userModels.js
+│   │   │   └── messageModel.js
+│   │   ├── routes/
+│   │   │   ├── authRouter.js
+│   │   │   └── messageRouter.js
+│   │   ├── middleware/
+│   │   │   └── authMiddleware.js
+│   │   └── lib/
+│   │       ├── socket.js
+│   │       ├── db.js
+│   │       └── utils.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx              (Main app)
+│   │   ├── main.jsx             (Entry point)
+│   │   ├── pages/
+│   │   │   ├── Home.jsx
+│   │   │   ├── LoginPage.jsx
+│   │   │   ├── SignupPage.jsx
+│   │   │   ├── ProfilePage.jsx
+│   │   │   └── SettingsPage.jsx
+│   │   ├── componenets/
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── ChatContainer.jsx
+│   │   │   ├── ChatHeader.jsx
+│   │   │   ├── MessageInput.jsx
+│   │   │   └── NavBar.jsx
+│   │   ├── store/
+│   │   │   ├── useAuthStore.js
+│   │   │   ├── usechatstore.js
+│   │   │   └── useThemeStore.js
+│   │   ├── lib/
+│   │   │   └── axios.js
+│   │   └── constrains/
+│   │       └── index.js
+│   └── package.json
+│
+└── package.json</code></pre>
+
+            <div class="footer">
+                <h3>ChatApp - Technical Documentation</h3>
+                <p>Built with Modern MERN Stack Architecture</p>
+                <p>Real-Time Communication with Socket.IO • Deployed on Render • MongoDB Atlas Database</p>
+                <p style="margin-top: 25px; font-size: 0.88em; color: #a0aec0;">December 2025 | Enterprise-Grade Development Reference</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Optional: Auto-open print dialog
+        // window.onload = () => window.print();
+    </script>
+</body>
+</html>
